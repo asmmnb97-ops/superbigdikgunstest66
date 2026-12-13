@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажер по медицинским дисциплинам</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Медицинский тренажер</h1>
+      <div class="stats">
+        <span>🔥 Дней подряд: <b id="streak-count">0</b></span>
+        <span>✅ Решено сегодня: <b id="today-count">0</b></span>
+      </div>
+    </header>
+
+    <!-- Экран 1: Выбор дисциплины -->
+    <section id="screen-disciplines" class="screen active">
+      <h2>Выберите дисциплину</h2>
+      <div class="grid">
+        <div class="card" onclick="openDiscipline('anatomy')">
+          <h3>🦴 Анатомия</h3>
+          <p>База: <span id="anatomy-total">0</span> вопросов</p>
+        </div>
+        <div class="card disabled">
+          <h3>🧬 Гистология</h3>
+          <p>В разработке</p>
+        </div>
+        <div class="card disabled">
+          <h3>🫀 Физиология</h3>
+          <p>В разработке</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 2: Выбор темы или ежедневного режима -->
+    <section id="screen-topics" class="screen">
+      <button class="btn-back" onclick="showScreen('screen-disciplines')">← Назад к дисциплинам</button>
+      <h2 id="discipline-title">Анатомия</h2>
+      
+      <div class="daily-box">
+        <div>
+          <h3>📅 Ежедневный тест</h3>
+          <p>10 случайных вопросов из всех тем для поддержания тонуса</p>
+        </div>
+        <button class="btn-primary" onclick="startQuiz('daily')">Начать тест дня</button>
+      </div>
+
+      <h3>Выбрать конкретную тему:</h3>
+      <div id="topics-list" class="topics-list">
+        <!-- Темы подгрузятся автоматически из JS -->
+      </div>
+    </section>
+
+    <!-- Экран 3: Прохождение теста -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <button class="btn-back" onclick="showScreen('screen-topics')">✕ Завершить</button>
+        <span id="quiz-progress">Вопрос 1 из 10</span>
+      </div>
+
+      <div class="quiz-card">
+        <span class="badge" id="question-topic">Тема</span>
+        <h3 id="question-text">Текст вопроса</h3>
+        <div id="options-container" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+        <button id="next-btn" class="btn-primary hidden" onclick="nextQuestion()">Следующий вопрос →</button>
+      </div>
+    </section>
+
+    <!-- Экран 4: Результаты -->
+    <section id="screen-result" class="screen">
+      <h2>Тест завершен!</h2>
+      <p class="result-score">Ваш результат: <b id="final-score">0</b> из <b id="final-total">0</b></p>
+      <button class="btn-primary" onclick="showScreen('screen-topics')">Вернуться к темам</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
