@@ -2180,27 +2180,28 @@ function parseQuestions(raw) {
       }
     }
 
-    // 4. Начало вопроса (ИСПРАВЛЕНО!)
-    // Ищем строго цифру с точкой или скобкой И проверяем, что это не слиплось
+    // 4. Начало вопроса
     const qMatch = line.match(/^\*?(\d+)[\.\)]\s*(.+)/);
     if (qMatch) {
       let num = parseInt(qMatch[1], 10);
       
-      // Проверяем: если вопрос с таким номером уже есть, или это идет вразрез с логикой, 
-      // значит это не вопрос, а часть предыдущего.
-      const isOptionText = currentQ && currentQ.options.length > 0 && (num === currentQ.options.length + 1);
-
-      if (!isOptionText) {
-        if (currentQ) questions.push(currentQ);
-        currentQ = {
-          id: num,
-          topic: currentTopic,
-          question: qMatch[2].trim(),
-          options: [],
-          correct: 0
-        };
+      // Если номер вопроса уже существует в массиве — это дубль, пропускаем
+      if (questions.some(q => q.id === num) || (currentQ && currentQ.id === num)) {
+        if (currentQ) {
+           currentQ.question += " " + line;
+        }
         continue;
       }
+
+      if (currentQ) questions.push(currentQ);
+      currentQ = {
+        id: num,
+        topic: currentTopic,
+        question: qMatch[2].trim(),
+        options: [],
+        correct: 0
+      };
+      continue;
     }
 
     // 5. Продолжение текста
